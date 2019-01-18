@@ -1,4 +1,4 @@
-# HPC workflow in Pilot2 
+# HPC workflow in Pilot 2 
 
 The Pilot 2 HPC workflow is a special mode where the application works without a remote connection to PanDA server or other 
 remote facilities. All intercommunications in this case are managed by the Harvester application. Also, in this mode Pilot 2 acts like a simple MPI application, which performs execution of multiple jobs on the computing nodes of the HPC. 
