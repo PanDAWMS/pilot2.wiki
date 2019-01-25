@@ -32,7 +32,7 @@ Set job/pilot working directory. The function also cd's into this directory.
 
 **Get setup**
 ```
-get_setup()
+get_setup(job=None)
 :param job: optional job object.
 :return: setup commands (list).
 ```
@@ -40,7 +40,7 @@ Return a list of setup commands, which may be required by the infrastructure. Th
 
 **Set working directory for scratch space**
 ```
-set_scratch_workdir()
+set_scratch_workdir(job, work_dir, args)
 :param job: job object.
 :param work_dir: job working directory (permanent FS) (string).
 :param args: args dictionary to collect timing metrics.
@@ -50,7 +50,7 @@ Setup the working directory on the transient high-speed storage (RAM disk, local
 
 **Payload command fix**
 ```
-command_fix()
+command_fix(command, job_scratch_dir)
 :param command: payload command (string).
 :param job_scratch_dir: local path to input files (string).
 :return: updated/fixed payload command (string).
@@ -59,7 +59,7 @@ Adapt some payload parameters for execution on the particular infrastructure. E.
 
 **Job report processing**
 ```
-process_jobreport()
+process_jobreport(payload_report_file, job_scratch_path, job_communication_point)
 :param payload_report_file: name of job report (string).
 :param job_scratch_path: path to scratch directory (string).
 :param job_communication_point: path to updated job report accessible by Harvester (string).
@@ -69,7 +69,7 @@ Copy the job report file form scratch to the working directory and shrink it if 
 
 **Post processing of working directory**
 ```
-postprocess_workdir()
+postprocess_workdir(workdir)
 :param workdir: path to directory to be processed (string).
 :raises FileHandlingFailure: in case of IOError.
 ```
