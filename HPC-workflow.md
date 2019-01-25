@@ -16,38 +16,56 @@ Different HPCs may require special treatments for the preparation of launching t
 **Get job**
 ```
 get_job(communication_point)
+:param communication_point: path to config.Harvester.jobs_list_file (string).
+:return: job object, rank (int).
 ```
-Retrieve job description and fill Job object (usually from a json file).
+Retrieve job description from json file, fill Job object and return it along with current rank.
 
 **Set working directory for job**
 ```
 set_job_workdir(job, communication_point)
+:param job: job object.
+:param communication_point: local path to Harvester access point (string).
+:return: job working directory (string).
 ```
-Set job/pilot working directory.
+Set job/pilot working directory. The function also cd's into this directory.
 
 **Get setup**
 ```
 get_setup()
+:param job: optional job object.
+:return: setup commands (list).
 ```
-Return the list of setup commands, which may be required by the infrastructure.
+Return a list of setup commands, which may be required by the infrastructure. The job object is also sent to this function in case it is needed on the relevant resource.
 
 **Set working directory for scratch space**
 ```
 set_scratch_workdir()
+:param job: job object.
+:param work_dir: job working directory (permanent FS) (string).
+:param args: args dictionary to collect timing metrics.
+:return: job working directory in scratch (string).
 ```
-Setup the working directory on the transient high-speed storage (RAM disk, local SSD etc).
+Setup the working directory on the transient high-speed storage (RAM disk, local SSD etc). Input files and some DB files are copied to the scratch disk.
 
 **Payload command fix**
 ```
 command_fix()
+:param command: payload command (string).
+:param job_scratch_dir: local path to input files (string).
+:return: updated/fixed payload command (string).
 ```
-Adapt some payload parameters for execution on the particular infrastructure.
+Adapt some payload parameters for execution on the particular infrastructure. E.g. (Titan) full paths to the input files are inserted in the payload execution command. Any '--DBRelease="all:current"' option is removed to avoid Frontier reading.
 
 **Job report processing**
 ```
 process_jobreport()
+:param payload_report_file: name of job report (string).
+:param job_scratch_path: path to scratch directory (string).
+:param job_communication_point: path to updated job report accessible by Harvester (string).
+:raises FileHandlingFailure: in case of IOError.
 ```
-Shrink the job report file and copy to the working directory from scratch if needed.
+Copy the job report file form scratch to the working directory and shrink it if necessary. E.g. remove any 'logfileReport' from the dictionary.
 
 **Post processing of working directory**
 ```
