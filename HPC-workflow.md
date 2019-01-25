@@ -11,6 +11,8 @@ To launch the HPC workflow in Pilot 2 the command line parameter '-w generic_hpc
 
 Different HPCs may require special treatments for the preparation of launching the payload. To cover this, implementations were placed in HPC specific plugins. The particular plugin should be specified using the command line parameter: '--hpc-resource' followed by the resource name.
 
+Implementations of the plugins must be placed in the pilot/resource directory. Modules have been created for ALCF, BNL, NERSC and Titan. As of January 2019, only the module for Titan is fully implemented.
+
 ### Mandatory functions in the HPC Plugins
 
 **Get job**
