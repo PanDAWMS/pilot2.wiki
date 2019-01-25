@@ -70,5 +70,7 @@ Copy the job report file form scratch to the working directory and shrink it if 
 **Post processing of working directory**
 ```
 postprocess_workdir()
+:param workdir: path to directory to be processed (string).
+:raises FileHandlingFailure: in case of IOError.
 ```
 Some post processing of the working directory (if needed).
