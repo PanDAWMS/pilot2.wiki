@@ -15,42 +15,42 @@ Different HPCs may require special treatments for the preparation of launching t
 
 **Get job**
 ```
-_get_job(communication_point)_
+get_job(communication_point)
 ```
 Retrieve job description and fill Job object (usually from a json file).
 
 **Set working directory for job**
 ```
-_set_job_workdir(job, communication_point)_
+set_job_workdir(job, communication_point)
 ```
 Set job/pilot working directory.
 
 **Get setup**
 ```
-_get_setup()_
+get_setup()
 ```
 Return the list of setup commands, which may be required by the infrastructure.
 
 **Set working directory for scratch space**
 ```
-_set_scratch_workdir()_
+set_scratch_workdir()
 ```
 Setup the working directory on the transient high-speed storage (RAM disk, local SSD etc).
 
 **Payload command fix**
 ```
-_command_fix()_
+command_fix()
 ```
 Adapt some payload parameters for execution on the particular infrastructure.
 
 **Job report processing**
 ```
-_process_jobreport()_
+process_jobreport()
 ```
 Shrink the job report file and copy to the working directory from scratch if needed.
 
 **Post processing of working directory**
 ```
-_postprocess_workdir()_
+postprocess_workdir()
 ```
 Some post processing of the working directory (if needed).
