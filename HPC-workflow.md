@@ -13,16 +13,37 @@ Different HPCs may require special treatments for the preparation of launching t
 
 ### Mandatory functions in the HPC Plugins
 
-_get_job(communication_point)_ - retrieve job description and fill Job object (usually from a json file)
+```
+_get_job(communication_point)_
+```
+Retrieve job description and fill Job object (usually from a json file).
 
-_set_job_workdir(job, communication_point)_ - set job/pilot working directory
+```
+_set_job_workdir(job, communication_point)_
+```
+Set job/pilot working directory.
 
-_get_setup()_ - return the list of setup commands, which may be required by the infrastructure
+```
+_get_setup()_
+```
+Return the list of setup commands, which may be required by the infrastructure.
 
-_set_scratch_workdir()_ - setup the working directory on the transient high-speed storage (RAM disk, local SSD etc)
+```
+_set_scratch_workdir()_
+```
+Setup the working directory on the transient high-speed storage (RAM disk, local SSD etc).
 
-_command_fix()_ - adapt some payload parameters for execution on the particular infrastructure
+```
+_command_fix()_
+```
+Adapt some payload parameters for execution on the particular infrastructure.
 
-_process_jobreport()_ - shrink the job report file and copy to the working directory from scratch if needed
+```
+_process_jobreport()_
+```
+Shrink the job report file and copy to the working directory from scratch if needed.
 
-_postprocess_workdir()_ - some post processing of the working directory (if needed)
+```
+_postprocess_workdir()_
+```
+Some post processing of the working directory (if needed).
