@@ -10,3 +10,7 @@ Developer pages
 | :--- |
 | [Pilot components](Pilot-components) |
 | [Pilot APIs](Pilot-APIs) |
+
+Related links
+| :--- |
+| [More information](More-information) |
