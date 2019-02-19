@@ -3,6 +3,7 @@
 Getting started
 | :--- | 
 | [Pilot workflows](Pilot-workflows) |
+| [Standard workflow](Standard-workflow) |
 | [HPC workflow](HPC-workflow) |
 
 Developer pages
