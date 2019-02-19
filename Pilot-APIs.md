@@ -6,8 +6,8 @@ The APIs are further described below.
 
 The Data API was the first API to be delivered for use with Harvester on HPCs.
 
-Example: stage-in without InfoSys initialisation
-
+**Example: stage-in without InfoSys initialisation**
+```
 from pilot.api import data
 from pilot.info import FileSpec
 
@@ -16,9 +16,10 @@ files = [{'scope': 'mc16_13TeV', 'lfn': 'EVNT.11320990._003958.pool.root.1', 'wo
           'ddmendpoint': 'RRC-KI-T1_DATADISK'}]
 xfiles = [FileSpec(type='input', **f) for f in files]
 r = client.transfer(xfiles)
+```
 
-Example: stage-in with InfoSys initialisation
-
+**Example: stage-in with InfoSys initialisation**
+```
 from pilot.api import data
 from pilot.info import InfoService, FileSpec, infosys
 
@@ -28,6 +29,7 @@ client = data.StageInClient(infoservice)
 files = [{'scope': 'mc16_13TeV', 'lfn': 'EVNT.11320990._003958.pool.root.1', 'workdir': '.'}]
 xfiles = [FileSpec(type='input', **f) for f in files]
 r = client.transfer(xfiles)
+```
 
 ## Services API
 
@@ -37,7 +39,18 @@ The Services API is further divided into a Benchmark API, Memory Monitoring API 
 
 The Analysis API is currently limited to a linear fit module that is used to fit memory monitoring data and to report memory leaks.
 
-(Add example use)
+**Example: linear fit**
+```
+from pilot.api import analytics
+
+x = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+y = [0.5, 1.1, 2.2, 3.6, 4.0, 5.0, 6.1, 7.7, 8.9, 9.1]
+
+client = analytics.Analytics()
+fit = client.fit(x, y)
+slope = fit.slope()
+intersect = fit.intersect()
+```
 
 ### Benchmark API
 
