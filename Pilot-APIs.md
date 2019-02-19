@@ -1,5 +1,7 @@
 The Pilot is normally used as a command-line tool and launched by a wrapper script sent to the batch systems by a Pilot Factory. In case this is not wanted but some Pilot functionality is still needed, an external user may call relevant functions via simplified Pilot APIs that provide convenient access to internal Pilot modules and functions that otherwise may be difficult to use. Other APIs include the Services API (benchmarking, memory monitoring and analysis package) and Communicator API (server interactions).
 
+![](http://project-atlas-gmsb.web.cern.ch/project-atlas-gmsb/pilot2wiki/Pilot_2_APIs.jpg)
+
 The APIs are further described below.
 
 ## Data API
