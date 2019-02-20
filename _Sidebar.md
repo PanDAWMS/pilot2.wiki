@@ -6,6 +6,7 @@ Overview
 | [Standard workflow](Standard-workflow) |
 | [HPC workflow](HPC-workflow) |
 | [Metadata](Metadata) |
+| [Direct Access](Direct-access) |
 
 Developer pages
 | :--- |
