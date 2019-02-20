@@ -1,10 +1,11 @@
 [Home](Home)
 
-Getting started
+Overview
 | :--- | 
 | [Pilot workflows](Pilot-workflows) |
 | [Standard workflow](Standard-workflow) |
 | [HPC workflow](HPC-workflow) |
+| [Metadata](Metadata) |
 
 Developer pages
 | :--- |
