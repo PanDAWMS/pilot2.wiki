@@ -8,6 +8,7 @@ Overview
 | [Metadata](Metadata) |
 | [Direct Access](Direct-access) |
 | [Signal handling](Signal-handling) |
+| [Error codes](Error-codes) |
 
 Developer pages
 | :--- |
