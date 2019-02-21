@@ -7,6 +7,7 @@ Overview
 | [HPC workflow](HPC-workflow) |
 | [Metadata](Metadata) |
 | [Direct Access](Direct-access) |
+| [Signal handling](Signal-handling) |
 
 Developer pages
 | :--- |
