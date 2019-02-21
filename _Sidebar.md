@@ -14,6 +14,7 @@ Developer pages
 | :--- |
 | [Pilot components](Pilot-components) |
 | [Pilot APIs](Pilot-APIs) |
+| [Exceptions](Exceptions) |
 
 Related links
 | :--- |
