@@ -24,10 +24,13 @@ exitMsg - the payload exit message
 }
 ```
 
+## File info JSON
+
+Metadata information for log and output files is reported to the server using the 'xml' field (reused, there is no 'son' field). The Pilot creates this metadata (internally uses the 'fileinfo' job object field).
+
 ## Metadata XML
 
-The metadata.xml file produced by the transform is uploaded to the server with the 'xml' field.
-Internally used filename: metadata-&lt;jobId&gt;.xml.
+The (older) metadata.xml file is optionally produced by the transform but should now be replaced by the job report. If it exists it is uploaded to the server with the 'metaData' field, assuming that the more modern job report does not exist. Internally used filename: metadata-&lt;jobId&gt;.xml.
 
 ## Pool File Catalog XML
 
@@ -66,4 +69,3 @@ A Harvester job definition file (pandaJobData.out) is copied from the Pilot's ho
 ## HPC Worker PanDA IDs JSON
 
 .. (worker_pandaids.json)
-
