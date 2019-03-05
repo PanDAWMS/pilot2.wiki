@@ -2,7 +2,7 @@ The pilot maintains, parses, and trims a number of metadata files and objects. T
 
 ## Job Report
 
-The jobReport.json file is a metadata file created by most ATLAS payloads. If it exists (all production jobs create it but not all user analysis jobs), the pilot will add it to the final server update. Currently, it re-uses the 'xml' field in the server update to send the JSON information as text.
+The jobReport.json file is a metadata file created by most ATLAS payloads. If it exists (all production jobs create it but not all user analysis jobs), the pilot will add it to the final server update. Currently, it re-uses the 'metaData' field in the server update to send the JSON information as text.
 
 ### Job Report for production jobs
 
@@ -26,7 +26,8 @@ exitMsg - the payload exit message
 
 ## Metadata XML
 
-.. (metadata-<jobId>.xml)
+The metadata.xml file produced by the transform is uploaded to the server with the 'xml' field.
+Internally used filename: metadata-<jobId>.xml.
 
 ## Pool File Catalog XML
 
