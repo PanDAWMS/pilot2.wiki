@@ -27,7 +27,7 @@ exitMsg - the payload exit message
 ## Metadata XML
 
 The metadata.xml file produced by the transform is uploaded to the server with the 'xml' field.
-Internally used filename: metadata-<jobId>.xml.
+Internally used filename: metadata-&lt;jobId&gt;.xml.
 
 ## Pool File Catalog XML
 
