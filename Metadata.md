@@ -26,14 +26,18 @@ dbTime
 cpuTime - consumed CPU time
 ```
 
+Furthermore, the dictionary format (relevant for the above fields) is:
+
 ```
 {
    ..
    "exitCode": [integer],
    "exitMsg": "[string]",
-   ..
-}
+   "resource": {"executor": {"nevents": <int>, "memory": {"Avg": .., "Max": ..}, "cpuTime": <int>, "dbData": <int>, "dbTime": <float>}
+ }
 ```
+
+Note: on (at least) Titan, the "logfileReport" is reset before jobReport is uploaded.
 
 ## File info JSON
 
