@@ -13,7 +13,18 @@ exitCode - the payload exit code
 exitMsg - the payload exit message
 ```
 
-(the fields expected by Harvester may be documented elsewhere). For ATLAS there are several other fields used, including dbData, dbTime, events and cpuTime. Furthermore, the dictionary format (relevant for the above fields) is simple:
+(the fields expected by Harvester may be documented elsewhere). 
+
+For ATLAS there are several other fields used, including:
+
+```
+nevents - the number of processed events
+Avg - average memory info
+Max - max memory info
+dbData
+dbTime
+cpuTime - consumed CPU time
+```
 
 ```
 {
@@ -30,11 +41,42 @@ Metadata information for log and output files is reported to the server using th
 
 ## Metadata XML
 
-The (older) metadata.xml file is optionally produced by the transform but should now be replaced by the job report. If it exists it is uploaded to the server with the 'metaData' field, assuming that the more modern job report does not exist. Internally used filename: metadata-&lt;jobId&gt;.xml.
+The (older) metadata.xml file is optionally produced by the transform but should now be replaced by the job report. If it exists it is uploaded to the server with the 'metaData' field, assuming that the more modern job report does not exist. Internally used filename: metadata-&lt;jobId&gt;.xml. Example:
+
+```
+<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>
+<!-- ATLAS file meta-data catalog -->
+<!DOCTYPE POOLFILECATALOG SYSTEM \"InMemory\">
+<POOLFILECATALOG>
+  <File ID=\"cfe820f3-e08b-48f0-9d7e-965463696c6d\">
+    <logical>
+      <lfn name=\"79d9d938-09e1-4986-af64-ae4f4fc0909e_84526.1.job.log.tgz\"/>
+    </logical>
+    <metadata att_name=\"surl\" att_value=\"srm://someurl.org:8443/srm/managerv2?SFN=/pnfs/aglt2.org/atlasdatadisk/rucio/hc_test/c5/94/79d9d938-09e1-4986-af64-ae4f4fc0909e_84526.1.job.log.tgz\"/>
+    <metadata att_name=\"fsize\" att_value=\"203545\"/>
+    <metadata att_name=\"adler32\" att_value=\"493331fd\"/>
+  </File>
+</POOLFILECATALOG>
+```
 
 ## Pool File Catalog XML
 
-.. (PoolFileCatalog.xml)
+The Pilot creates a metadata file for the input files called PoolFileCatalog.xml. This is used by the transform and contains file ID (GUID) and PFN value. Example:
+
+```
+<?xml version=\"1.0\" ?>
+<!-- Edited By the PanDA Pilot -->
+<!DOCTYPE POOLFILECATALOG  SYSTEM \"InMemory\">
+<POOLFILECATALOG>
+  <File ID=\"57FEAAE3-3E5F-224C-B281-6182329FB27E\">
+    <physical>
+      <pfn filetype=\"ROOT_All\" name=\"AOD.11106916._005324.pool.root.1\"/>
+    </physical>
+    <logical/>
+  </File>
+..
+</POOLFILECATALOG>
+```
 
 ## DDM Endpoints (JSON)
 
