@@ -6,7 +6,7 @@ The pilot has the ability to execute the payload within a singularity container 
 
 The preferred container setup method in ATLAS is using ALRB;
 ```
-atlasLocalSetup.sh -c<containter_path>
+atlasLocalSetup.sh -c <containter_path>
 ```
 
 The pilot sets up the environmental variable <code>thePlatform</code>, expected by the setup script, but also added as the value for <code>container_path</code>. For user jobs, <code>thePlatform</code> is set to <code>job.alrbuserplatform</code> (extracted from platform/cmtconfig in the job definition, corresponding to the <code>$ALRB_USER_PLATFORM</code> value). If the job definition for a user job contains <code>--containerImage</code>, the corresponding value will be used as the <code>container_path</code> value, unless the ALRB user platform is defined. For production jobs, <code>thePlatform</code> is set to the cmtconfig/platform value from the job definition.
