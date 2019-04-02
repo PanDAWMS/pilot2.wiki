@@ -13,6 +13,14 @@ The pilot sets up the environmental variable <code>thePlatform</code>, expected 
 
 If container options are specified in queuedata, the pilot adds them as the value for the environmental variable <code>ALRB_CONT_CMDOPTS</code>.
 
+### Example
+
+In practice, to get around the piping problem (too many quote signs) the pilot is first writing the payload command to be executed within the container to a file, <code>container_script.sh</code>, and refers to it using the <code>ALRB_CONT_RUNPAYLOAD</code> environment variable which is known to the <code>atlasLocalSetup</code> script. A concrete example is given below.
+
+```
+export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase;export thePlatform="x86_64-slc6-gcc49-opt";export ALRB_CONT_CMDOPTS="$ALRB_CONT_CMDOPTS -C";export ALRB_CONT_RUNPAYLOAD='. /srv/container_script.sh';source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh -c $thePlatform
+```
+
 ## Raw singularity
 
 For using direct/raw singularity, the pilot builds the command like so
@@ -50,5 +58,4 @@ middleware_container: middleware.img
 # The setup type can be either ALRB or (explicit) singularity
 setup_type: ALRB
 ```
-
 
