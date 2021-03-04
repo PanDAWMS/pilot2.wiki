@@ -2,5 +2,5 @@ The Standard workflow refers to the default workflow used on grid sites. Behind 
 
 Specifically, in this workflow the Pilot performs payload download, setup, stage-in, execution and stage-out, along with various verifications, monitoring and server job updates at selectable intervals.
 
-![](http://project-atlas-gmsb.web.cern.ch/project-atlas-gmsb/pilot2wiki/Data_flow-updated.png)
+![Data flow](http://cern.ch/atlas-panda-pilot/images/Data_flow-updated.png)
 The figure above shows the internal generic flow of job objects. A downloaded job is inserted into the jobs queue and ends up in either the finished_jobs or failed_jobs queue. The completed_jobs queue contains a copy of a job object that has completed running (finished or failed) and is used for internal bookkeeping.
