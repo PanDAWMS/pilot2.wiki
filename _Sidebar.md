@@ -2,21 +2,22 @@
 
 Overview
 | :--- | 
-| [Pilot workflows](Pilot-workflows) |
-| [Standard workflow](Standard-workflow) |
-| [HPC workflow](HPC-workflow) |
+| [Pilot Architecture](Pilot-architecture) |
+| [Pilot Workflows](Pilot-workflows) |
+| [Standard Workflow](Standard-workflow) |
+| [HPC Workflow](HPC-workflow) |
 | [Metadata](Metadata) |
 | [Direct Access](Direct-access) |
-| [Signal handling](Signal-handling) |
-| [Error codes](Error-codes) |
+| [Signal Handling](Signal-handling) |
+| [Error Codes](Error-codes) |
 | [Containers](Containers) |
 
 Developer pages
 | :--- |
-| [Pilot components](Pilot-components) |
+| [Pilot Components](Pilot-components) |
 | [Pilot APIs](Pilot-APIs) |
 | [Exceptions](Exceptions) |
 
 Related links
 | :--- |
-| [More information](More-information) |
+| [More Information](More-information) |
