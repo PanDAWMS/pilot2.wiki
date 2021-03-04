@@ -1,4 +1,4 @@
-[Home](Home)
+[PanDA Pilot](Home)
 
 Overview
 | :--- | 
