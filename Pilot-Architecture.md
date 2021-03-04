@@ -2,3 +2,6 @@ The Pilot is component based, with each component being responsible for differen
 
 ![PanDA Pilot Architecture](http://cern.ch/atlas-panda-pilot/images/pilot2-v9.png)
 
+## Workflows
+
+The pilot worksflows are described [Pilot Workflows](Pilot-workflows).
