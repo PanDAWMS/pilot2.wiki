@@ -259,19 +259,31 @@ When detecting a fatal problem, the Pilot assigns an error code and informs the 
 | 1324       | SERVICENOTAVAILABLE            | Service not available at the | Rucio server not available                                    |
 |            |                                | moment                       |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1325       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1325       | SINGULARITYNOTINSTALLED        | Singularity: not installed   | Identified by trf exit code 64 and the string "Singularity is |
+|            |                                |                              | not installed" present in the stderr                          |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1326       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1326       | NOREPLICAS                     | No matching replicas were    | list_replicas() returned replicas but no local matching       |
+|            |                                | found in list_replicas()     | replica was found                                             |
+|            |                                | output                       |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1327       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1327       | UNREACHABLENETWORK             | Unable to stage-in file since| Problem seen with xrdcp command during stage-in               |
+|            |                                | network is unreachable       |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1328       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1328       | PAYLOADSIGSEGV                 | SIGSEGV: Invalid memory      | Special payload error extracted from job report. A SIGSEGV    |
+|            |                                | reference or a segmentation  | is an error (signal) caused by an invalid memory reference    |
+|            |                                | fault                        | or a segmentation fault. The payload is probably trying to    |
+|            |                                |                              | access an array element out of bounds or trying to use too    |
+|            |                                |                              | much memory                                                   |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1329       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1329       | NONDETERMINISTICDDM            | Failed to construct SURL for | While Pilot 1 ignored the is_deterministic endpoint field if  |
+|            |                                | non-deterministic ddm (update| the storage path ended in /rucio, Pilot 2 will instead fail   |
+|            |                                | CRIC)                        | the job if the endpoint is not deterministic. The endpoint    |
+|            |                                |                              | should be fixed in CRIC                                       |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1330       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1330       | JSONRETRIEVALTIMEOUT           | JSON retrieval timed out     | Error is assigned if the pilot fails to download JSON         |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1331       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1331       | MISSINGINPUTFILE               | Input file is missing in     |                                                               |
+|            |                                | storage element              |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
 | 1332       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
