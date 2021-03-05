@@ -51,7 +51,7 @@ When detecting a fatal problem, the Pilot assigns an error code and informs the 
 |            |                                | file                         |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
 | 1143       | CHMODTRF                       | Failed to chmod trf          | After downloading a trf, the pilot tries to do a chmod 0755 on|
-|            |                                |                              |  it. If this fails, the pilot will set this error             |
+|            |                                |                              | it. If this fails, the pilot will set this error              |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
 | 1144       | PANDAKILL                      | This job was killed by panda |                                                               |
 |            |                                | server                       |                                                               |
