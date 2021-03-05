@@ -134,8 +134,8 @@ When detecting a fatal problem, the Pilot assigns an error code and informs the 
 | 1213       | REACHEDMAXTIME     | Reached batch system time     | Pilot aborts automatically when 10 minutes remain of the maximum allowed |
 |            |                    | limit                         | running time, as set by 1) schedconfig,maxtime or 2) Pilot option -l     |
 |            |                    |                               | <maxtime> (both values are in seconds)                                   |
-+------------+--------------------+-------------------------------+--------------------------------------------------------------------------+
-| 1214       | UNKNOWNPAYLOADFAILURE| Job failed due to unknown   |                                                                          |
-|            |                    | reason (consult log file)     |                                                                          |
-+------------+--------------------+-------------------------------+--------------------------------------------------------------------------+
++------------+---------------------+------------------------------+--------------------------------------------------------------------------+
+| 1214       |UNKNOWNPAYLOADFAILURE| Job failed due to unknown    |                                                                          |
+|            |                     | reason (consult log file)    |                                                                          |
++------------+---------------------+------------------------------+--------------------------------------------------------------------------+
 
