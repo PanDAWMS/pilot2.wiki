@@ -224,29 +224,40 @@ When detecting a fatal problem, the Pilot assigns an error code and informs the 
 |            |                                |                              | NotSameLength, which is thrown if input data are not of same  |
 |            |                                |                              | length in a fit                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1313       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1313       | NOSTORAGEPROTOCOL              | No protocol defined for      |                                                               |
+|            |                                | storage endpoint             |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1314       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1314       | UNKNOWNCHECKSUMTYPE            | Unknown checksum type        |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1315       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1315       | UNKNOWNTRFFAILURE              | Unknown TRF failure          |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1316       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1316       | RUCIOSERVICEUNAVAILABLE        | Rucio: Service unavailable   | Set if corresponding Rucio error details (reg.exp. or         |
+|            |                                |                              | "service_unavailable") are found in copytool command output   |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1317       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1317       | EXCEEDEDMAXWAITTIME            | Exceeded maximum waiting time| Internally used exception.error code. Exception thrown by     | 
+|            |                                |                              | pilot monitoring when abort_job wait time has been exceeded   |
+|            |                                |                              | (and when other threads have not finished cleaning up on      |
+|            |                                |                              | time). abort_job is set when pilot has received a kill signal |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1318       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1318       | COMMUNICATIONFAILURE           | Failed to communicate with   |                                                               |
+|            |                                | server                       |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1319       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1319       | INTERNALPILOTPROBLEM           | An internal Pilot problem has| Error code used for internal debugging. A more precise error  |
+|            |                                | occurred (consult Pilot log) | message should be written to the log                          |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1320       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1320       | LOGFILECREATIONFAILURE         | Failed during creation of log| In case tarfile.open() or the archive.add() fails, the pilot  |
+|            |                                | file                         | will set this error code                                      |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1321       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1321       | RUCIOLOCATIONFAILED            | Failed to get client location|                                                               |
+|            |                                | for Rucio                    |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1322       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1322       | RUCIOLISTREPLICASFAILED        | Failed to get replicas from  |                                                               |
+|            |                                | Rucio                        |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1323       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1323       | UNKNOWNCOPYTOOL                | Unknown copy tool            | Set if the requested copy tool has no implementation          |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1324       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1324       | SERVICENOTAVAILABLE            | Service not available at the | Rucio server not available                                    |
+|            |                                | moment                       |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
 | 1325       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
