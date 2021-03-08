@@ -23,9 +23,9 @@ The Job object is an instance of the JobData class. It holds all information rel
 | command                    | String            | The full payload command                                                                  |
 |                            |                   |                                                                                           |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| containeroptions           | Dictionary        | A dictionary from the job definition that can be used in the container setup. In the
+| containeroptions           | Dictionary        | A dictionary from the job definition that can be used in the container setup. In the      |
 |                            |                   | ATLAS code, the following fields are used: containerImage (export value for thePlatform), |
-|                            |                   | containerExec (..) and execArgs (..)                                         |
+|                            |                   | containerExec (..) and execArgs (..)                                                      |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | coprocess                  | Dictionary        |                                                                                           |
 |                            |                   |                                                                                           |
