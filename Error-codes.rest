@@ -285,66 +285,96 @@ When detecting a fatal problem, the Pilot assigns an error code and informs the 
 | 1331       | MISSINGINPUTFILE               | Input file is missing in     |                                                               |
 |            |                                | storage element              |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1332       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1332       | BLACKHOLE                      | Black hole detected in file  | This error is assigned if a pilot module goes missing.        |
+|            |                                | system (consult Pilot log)   | Typically this would mean that it cannot be imported          |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1333       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1333       | NOREMOTESPACE                  | No space left on device      |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1334       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1334       | ATLASSETUPFATAL                | AtlasSetup failed with a     |                                                               |
+|            |                                | fatal exception (consult     |                                                               |
+|            |                                | payload log)                 |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1335       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1335       | MISSINGUSERCODE                | User code not available on   | Error occurs when user tarball has been deleted from the      |
+|            |                                | PanDA server (resubmit task  | server and the pilot tries to download it. User must resubmit |
+|            |                                | with --useNewCode)           | task with prun/pathena option --useNewCode                    |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1336       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1336       | JOBALREADYRUNNING              | Job is already running       |                                                               |
+|            |                                | elsewhere                    |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1337       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1337       | BADMEMORYMONITORJSON           | Memory monitor produced bad  | Failure to parse JSON file from Memory monitor                |
+|            |                                | output                       |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1338       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1338       | STAGEINAUTHENTICATIONFAILURE   | Authentication failure during|                                                               |
+|            |                                | stage-in                     |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1339       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1339       | DBRELEASEFAILURE               | Local DBRelease handling     |                                                               |
+|            |                                | failed (consult Pilot log)   |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1340       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1340       | SINGULARITYNEWUSERNAMESPACE    | Singularity: Failed invoking |                                                               |
+|            |                                | the NEWUSER namespace runtime|                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1341       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1341       | BADQUEUECONFIGURATION          | Bad queue configuration      |                                                               |
+|            |                                | detected                     |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1342       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1342       | MIDDLEWAREIMPORTFAILURE        | Failed to import middleware  |                                                               |
+|            |                                | (consult Pilot log)          |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1343       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1343       | NOOUTPUTINJOBREPORT            | Found no output in job report| Set when output=[] in job report                              |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1344       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1344       | RESOURCEUNAVAILABLE            | Resource temporarily         | Set when get_current_cpu_consumption_time() fails due to      |
+|            |                                | unavailable                  | OSError exception raised in subprocess module (failed         |
+|            |                                | (consult Pilot log)          | os.fork()). To be extended in v 2.1.22+                       |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1345       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1345       | SINGULARITYFAILEDUSERNAMESPACE | Singularity: Failed to create| Detected in stderr when the transform has a non-zero exit code|
+|            |                                | user namespace               |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1346       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1346       | TRANSFORMNOTFOUND              | Transform not found          | Detected in stderr when the transform has a non-zero exit code|
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1347       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1347       | UNSUPPORTEDSL5OS               | Unsupported SL5 OS           | Detected in stderr when the transform has a non-zero exit code|
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1348       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1348       | SINGULARITYRESOURCEUNAVAILABLE | Singularity: Resource        | Detected in stderr when the transform has a non-zero exit code|
+|            |                                | temporarily unavailable      |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1349       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1349       | UNRECOGNIZEDTRFARGUMENTS       | Unrecognized transform       | Detected in stderr when the transform has a non-zero exit code|
+|            |                                | arguments                    |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1350       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1350       | EMPTYOUTPUTFILE                | Empty output file detected   | Detected in stderr when the transform has a non-zero exit code|
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1351       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1351       | UNRECOGNIZEDTRFSTDERR          | Unrecognized fatal error in  | Detected in stderr when the transform has a non-zero exit code|
+|            |                                | transform stderr             |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1352       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1352       | STATFILEPROBLEM                | Failed to stat proc file for | The pilot sets this error during the CPU consumption          |
+|            |                                | CPU consumption calculation  | calculation if reading /proc/pid/stat fails with "No such     |
+|            |                                |                              | file or directory"                                            |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1353       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1353       | NOSUCHPROCESS                  | CPU consumption calculation  | The pilot sets this error during the CPU consumption          |
+|            |                                | failed: No such process      | calculation if reading /proc/pid/stat fails with "No such     |
+|            |                                |                              | process"                                                      |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1354       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1354       | GENERALCPUCALCPROBLEM          | General CPU consumption      | If there is a problem accessing the /proc/pid/stat file that  |
+|            |                                | calculation problem (consult | is not recognised, this error will be set                     |
+|            |                                | Pilot log)                   |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1355       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1355       | COREDUMP                       | Core dump detected           | Set if a core dump is found for a failed job in the payload   |
+|            |                                |                              | work dir (during the initial payload error analysis). The core|
+|            |                                |                              | dump is removed. Note: currently the file name must be "core" |
+|            |                                |                              | (i.e. not "core.*")                                           |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1356       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1356       | PREPROCESSFAILURE              | Pre-process command failed   |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1357       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1357       | POSTPROCESSFAILURE             | Post-process command failed  |                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1358       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1358       | MISSINGRELEASEUNPACKED         | Missing release setup in     | Pilot requires that /release_setup.sh is present in unpacked  |
+|            |                                | unpacked container           | containers. It is not present in older containers             |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1359       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1359       | PANDAQUEUENOTACTIVE            | PanDA queue is not active    | The error is set as soon as the pilot has downloaded queue    |
+|            |                                |                              | data if the queue is not active                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1360       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1360       | IMAGENOTFOUND                  | Image not found              | The error is set if the pilot cannot find an image whose path |
+|            |                                |                              | is known                                                      |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1361       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1361       | REMOTEFILECOULDNOTBEOPENED     | Remote file could not be     | For direct access jobs, the pilot attempts to open (and close)|
+|            |                                | opened                       | all input root files to avoid wasting CPU with the payload    |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-| 1362       | XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |                              |                                                               |
+| 1362       | XRDCPERROR                     | Xrdcp was unable to open file|                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
-
