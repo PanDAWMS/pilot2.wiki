@@ -6,7 +6,8 @@ The Job object is an instance of the JobData class. It holds all information rel
 | accessmode                 | String            | Direct access instruction from jobparams. E.g. jobparams = '.. --accessmode=copy ..' gives|
 |                            |                   | accessmode = 'copy' (copy-to-scratch mode), or jobparams = '.. --accessmode=direct ..'    |
 |                            |                   | gives accessmode = 'direct' (i.e. direct access mode). 'copy' is the default value.       |
-|                            |                   | accessmode = 'direct' is also set if 'storage_token') != 'local' and (transfertype is     | |                            |                   | 'direct' or job is a user analysis job)                                                   |
+|                            |                   | accessmode = 'direct' is also set if 'storage_token') != 'local' and (transfertype is     | 
+|                            |                   | 'direct' or job is a user analysis job)                                                   |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | actualcorecount            | Integer           | Number of cores actually used by the payload                                              |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
