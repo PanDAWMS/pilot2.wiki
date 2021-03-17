@@ -12,6 +12,7 @@ Overview
 | [Error Codes](Error-codes) |
 | [Containers](Containers) |
 | [Special Algorithms](Special-algorithms) |
+| [Pilot Options](Pilot-options) |
 
 Developer pages
 | :--- |
