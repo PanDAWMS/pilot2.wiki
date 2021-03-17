@@ -36,7 +36,7 @@ cmd = "export workdir=" + workdir + "; singularity --verbose exec " + singularit
 
 where the <code>workdir</code> is the working directory, <code>singularity_options</code> is taken from the <code>container_options</code> field in queuedata (expected to contain -B, pilot always adds <code>/cvmfs,${workdir},/home</code>), and <code>image_name</code> is taken from the <code>--containerImage</code> value in the job definition.
 
-## AGIS PQ fields
+## CRIC PanDA queue fields
 
 | Field name        | Typical value                                   | Meaning                                              |
 | ----------------- | ----------------------------------------------- | ---------------------------------------------------- |
