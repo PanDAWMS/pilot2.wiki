@@ -19,6 +19,7 @@ Developer pages
 | [Job Object](Job-object) |
 | [Pilot APIs](Pilot-APIs) |
 | [Exceptions](Exceptions) |
+| [Rucio Traces](Rucio-traces) |
 | [Python](Python) |
 
 Related links
