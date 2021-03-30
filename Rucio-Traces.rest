@@ -27,8 +27,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 |                            |                   | - **put_sm_logs_a**: stage-out logs for analysis jobs                                     |
 |                            |                   | - **upload**: EXPLANATION MISSING                                                         |
 |                            |                   | - **put_es**: stage-out outputs for eventservice jobs                                     |
-|                            |                   | - **put_sm_logs_os**: stage-out logs to objectstore (special transfer defined in CRIC per |
-|                            |                   | panda queue)                                                                              |
+|                            |                   | - **put_sm_logs_os**: stage-out logs to objectstore                                       |
 |                            |                   |                                                                                           |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | eventVersion               | String            | Pilot version                                                                             |
