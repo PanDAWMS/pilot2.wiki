@@ -39,15 +39,40 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | guid                       | String            | A unique file identifier. The guid sent with the traces has the '-' signs removed         |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| hostname                   | String            | The host name as returned by `socket.gethostbyaddr(socket.gethostname())[0]`              |
+| hostname                   | String            | Host name as returned by `socket.gethostbyaddr(socket.gethostname())[0]`                  |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| filename                   | String            | the local file name (LFN)                                                                 |
+| ip                         | String            | IP number of the local host                                                               |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| filename                   | String            | the local file name (LFN)                                                                 |
+| localSite                  | String            | Local site name as defined by the RUCIO_LOCAL_SITE_ID environmental variable. If this is  |
+|                            |                   | not set, then use the DDM endpoint                                                        |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| filename                   | String            | the local file name (LFN)                                                                 |
+| protocol                   | String            | Name of copy tool used by the Pilot; e.g. xrdcp                                           |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| filename                   | String            | the local file name (LFN)                                                                 |
+| remoteSite                 | String            | DDM endpoint                                                                              |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| filename                   | String            | the local file name (LFN)                                                                 |
+| scope                      | String            | Replica scope                                                                             |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| stateReason                | String            | Error message or explanation; e.g. BAD_COPYTOOL, OK, 'skip stagein file'                  |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| suspicious                 | String            | Currently not being reported by the pilot (always set to '0')                             |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| taskid                     | String            | PanDA task ID                                                                             |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| timeEnd                    | String            | Time stamp when transfer or replica lookup, etc has been finished/failed by the pilot     |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| timeStart                  | String            | Start time of the trace report                                                            |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| transferStart              | String            | Currently the same time stamp as relativeStart                                            |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| url                        | String            | TURL in case of direct access for a given replica                                         |
++--------------------------------------------------------------------------------------------------------------------------------------------+
+| usr                        | String            | The hash of the user DN (usrdn field); `hashlib.md5(job.prodUserID).hexdigest()`          |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| usrdn                      | String            | The distinguished name of the user (DN)                                                   |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| uuid                       | String            | The hash of the JobDefinitionID (from the job definition)                                 |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| validateStart              | String            | Time stamp when the Pilot performs checksum verification during stage-in and stage-out    |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| version                    | String            | Currently not used by the Pilot                                                           |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
