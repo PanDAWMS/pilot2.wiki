@@ -65,7 +65,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 | transferStart              | String            | Currently the same time stamp as relativeStart                                            |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | url                        | String            | TURL in case of direct access for a given replica                                         |
-+--------------------------------------------------------------------------------------------------------------------------------------------+
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | usr                        | String            | The hash of the user DN (usrdn field); `hashlib.md5(job.prodUserID).hexdigest()`          |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | usrdn                      | String            | The distinguished name of the user (DN)                                                   |
