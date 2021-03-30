@@ -14,8 +14,6 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | dataset                    |                   | Dataset name (prodDBlock from job definition - or destinationDblock)                      |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| guid                       |                   | (currently not set by the Pilot)                                                          |
-+----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | eventType                  |                   | Type of trace; currently the following event types are sent by the pilot (ordered by      |
 |                            |                   | frequency; in the case of user jobs, an _a is added to the type):                         |
 |                            |                   | 1. get_sm_a: stage-in inputs for user analysis jobs                                       |
@@ -29,7 +27,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 |                            |                   | 9. upload: EXPLANATION MISSING                                                            |
 |                            |                   | 10. put_es: stage-out outputs for eventservice jobs                                       |
 |                            |                   | 11. put_sm_logs_os: stage-out logs to objectstore (special transfer defined in CRIC per   |
-|                            |                   |     panda queue)                                                                          |
+|                            |                   | panda queue)                                                                              |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | eventVersion               | String            | Pilot version                                                                             |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
