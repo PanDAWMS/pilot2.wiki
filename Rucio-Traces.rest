@@ -9,10 +9,12 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | catStart                   |                   | Time stamp when Rucio has been queried for replica information                            |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| clientState                |                   | State at the time the trace is sent; e.g. INIT_REPORT, STAGEIN_FAILED, NO_REPLICA,        |
+| clientState                | String            | State at the time the trace is sent; e.g. INIT_REPORT, STAGEIN_FAILED, NO_REPLICA,        |
 |                            |                   | STAGEIN_NOTALLOWED, STAGEIN_ATTEMPT_FAILED, STAGEOUT_ATTEMPT_FAILED, DONE                 |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| dataset                    |                   | Dataset name (prodDBlock from job definition - or destinationDblock)                      |
+| dataset                    | String            | Dataset name (prodDBlock from job definition - or destinationDblock)                      |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| duid                       |                   | Currently not set by the Pilot                                                            |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | eventType                  |                   | Type of trace; currently the following event types are sent by the pilot (ordered by      |
 |                            |                   | frequency; in the case of user jobs, an _a is added to the type):                         |
@@ -34,7 +36,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | filename                   | String            | The local file name (LFN)                                                                 |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| filesize                   |                   | The file size                                                                             |
+| filesize                   | Integer           | The file size                                                                             |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | guid                       | String            | A unique file identifier. The guid sent with the traces has the '-' signs removed         |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
@@ -45,7 +47,11 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 | localSite                  | String            | Local site name as defined by the RUCIO_LOCAL_SITE_ID environmental variable. If this is  |
 |                            |                   | not set, then use the DDM endpoint                                                        |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| pq                         | String            | PanDA queue name                                                                          |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | protocol                   | String            | Name of copy tool used by the Pilot; e.g. xrdcp                                           |
++----------------------------+-------------------+-------------------------------------------------------------------------------------------+
+| relativeStart              | Float             | Transfer start time. Currently the same time stamp as transferStart                       |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | remoteSite                 | String            | DDM endpoint                                                                              |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
@@ -59,9 +65,9 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | timeEnd                    | String            | Time stamp when transfer or replica lookup, etc has been finished/failed by the pilot     |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| timeStart                  | String            | Start time of the trace report                                                            |
+| timeStart                  | Float             | Start time of the trace report                                                            |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| transferStart              | String            | Currently the same time stamp as relativeStart                                            |
+| transferStart              | Float             | Transfer start time. Currently the same time stamp as relativeStart                       |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | url                        | String            | TURL in case of direct access for a given replica                                         |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
@@ -71,7 +77,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | uuid                       | String            | The hash of the JobDefinitionID (from the job definition)                                 |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| validateStart              | String            | Time stamp when the Pilot performs checksum verification during stage-in and stage-out    |
+| validateStart              | Float             | Time stamp when the Pilot performs checksum verification during stage-in and stage-out    |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | version                    | String            | Currently not used by the Pilot                                                           |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
