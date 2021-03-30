@@ -5,9 +5,9 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | Field name                 | Type              | Meaning                                                                                   |
 +============================+===================+===========================================================================================+
-| appid                      |                   | PanDA job id                                                                              |
+| appid                      | String            | PanDA job id                                                                              |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| catStart                   |                   | Time stamp when Rucio has been queried for replica information                            |
+| catStart                   | Float             | Time stamp when Rucio has been queried for replica information                            |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | clientState                | String            | State at the time the trace is sent; e.g. INIT_REPORT, STAGEIN_FAILED, NO_REPLICA,        |
 |                            |                   | STAGEIN_NOTALLOWED, STAGEIN_ATTEMPT_FAILED, STAGEOUT_ATTEMPT_FAILED, DONE                 |
@@ -16,7 +16,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | duid                       |                   | Currently not set by the Pilot                                                            |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| eventType                  |                   | Type of trace; currently the following event types are sent by the pilot (ordered by      |
+| eventType                  | String            | Type of trace; currently the following event types are sent by the pilot (ordered by      |
 |                            |                   | frequency; in the case of user jobs, an _a is added to the type):                         |
 |                            |                   |                                                                                           |
 |                            |                   | - **get_sm_a**: stage-in inputs for user analysis jobs                                    |
