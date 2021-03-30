@@ -47,7 +47,7 @@ The Pilot sends detailed information about file transfers to Rucio. Here is a li
 | localSite                  | String            | Local site name as defined by the RUCIO_LOCAL_SITE_ID environmental variable. If this is  |
 |                            |                   | not set, then use the DDM endpoint                                                        |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
-| pq                         | String            | PanDA queue name                                                                          |
+| pq                         | String            | PanDA site name                                                                          |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
 | protocol                   | String            | Name of copy tool used by the Pilot; e.g. xrdcp                                           |
 +----------------------------+-------------------+-------------------------------------------------------------------------------------------+
