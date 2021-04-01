@@ -12,6 +12,14 @@ The current CPU consumption time (system+user time) for a given process is calcu
 
 A job is considered to be looping if it has not updated any files in the work directory within the specified time. The pilot uses an internal time limit of 2h for both user analysis and production jobs. The mechanism can be turned off by using the `noLoopingCheck` task parameter (forwarded to the Pilot as `loopingCheck=False`). The internal limit can be changed in `pilot/util/default.cfg`.
 
+To find the last touched files, the following command is executed once per 15 minutes (also configurable in the Pilot config file):
+
+```
+find <workdir> -mmin -<limit>
+```
+
+where the limit is divided by 60 to convert to minutes.
+
 ## Memory leaks
 
 The pilot monitors the payload for possible memory leakage, if it has access to memory values returned by an external memory monitor tool. ATLAS currently uses the prmon tool. The pilot fits the PSS+SWAP values versus time. The slope gives a measure of the leakage rate. Tails are removed and the Chi2 is also calculated.
