@@ -22,6 +22,7 @@ Developer pages
 | [Rucio Traces](Rucio-traces) |
 | [Python](Python) |
 | [Xcache](Xcache) |
+| [Utility Commands](Utility-commands) |
 
 Related links
 | :--- |
