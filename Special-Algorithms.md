@@ -10,7 +10,7 @@ The current CPU consumption time (system+user time) for a given process is calcu
 
 ## Looping job
 
-A job is considered to be looping if it has not updated any files in the job's working directory within the specified time. The pilot uses internal time limits, checked against externally defined limits; the internal limit is only used if the external limit is smaller. Currently the maxCpuCount value (in seconds) from the job definition is used as the external value. The internal limits are: 3h for user jobs, 12h for production jobs.
+A job is considered to be looping if it has not updated any files in the work directory within the specified time. The pilot uses an internal time limit of 2h for both user analysis and production jobs. The mechanism can be turned off by using the `noLoopingCheck` task parameter (forwarded to the Pilot as `loopingCheck=False`).
 
 ## Memory leaks
 
