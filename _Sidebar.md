@@ -21,6 +21,7 @@ Developer pages
 | [Exceptions](Exceptions) |
 | [Rucio Traces](Rucio-traces) |
 | [Python](Python) |
+| [Xcache](Xcache) |
 
 Related links
 | :--- |
