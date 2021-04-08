@@ -48,6 +48,8 @@ Example of pilot launch with a minimal set of options:
 +---------------------------------------+----------------+-----------------------------------------------------------------------------------+
 | --country-group <value>               |                | Country group option for getjob request                                           |
 +---------------------------------------+----------------+-----------------------------------------------------------------------------------+
+| --es-executor-type <value>            | generic        | Executor type for event service (generic or raythena)                             |
++---------------------------------------+----------------+-----------------------------------------------------------------------------------+
 | --harvester-datadir <value>           |                | Harvester data directory                                                          |
 +---------------------------------------+----------------+-----------------------------------------------------------------------------------+
 | --harvester-eventstatusdump <value>   |                | Harvester event status dump json file containing processing status                |
