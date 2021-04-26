@@ -22,7 +22,7 @@ where the limit is divided by 60 to convert to minutes.
 
 ## Debug mode
 
-A troublesome job can be debugged live by turning on the special debug mode in the [prodtask-dev](https://prodtask-dev.cern.ch/prodjob/) page. The instruction is delivered to the pilot via the job update backchannel (i.e. in the return dictionary after an updateJob call). In this case, the pilot changes the frequency of updateJob calls to one per five minutes, and adds the tail of the latest found non-binary file in the working directory.
+A troublesome job can be debugged live by turning on the special debug mode in the [prodtask-dev](https://prodtask-dev.cern.ch/prodjob/) page. The instruction is delivered to the pilot via the job update backchannel (i.e. in the return dictionary after an updateJob call). In this case, the pilot changes the frequency of updateJob calls to one per five minutes, and adds the tail of the latest found non-binary file in the working directory. The uploaded tail is then made visible in the corresponding PanDA monitor job page.
 
 ## Memory leaks
 
