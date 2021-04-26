@@ -11,7 +11,7 @@ Overview
 | [Signal Handling](Signal-handling) |
 | [Error Codes](Error-codes) |
 | [Containers](Containers) |
-| [Special Algorithms](Special-algorithms) |
+| [Special Algorithms](Special-Algorithms-and-Functionalities) |
 | [Pilot Options](Pilot-options) |
 
 Developer pages
