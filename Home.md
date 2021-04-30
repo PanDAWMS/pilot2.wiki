@@ -16,7 +16,7 @@ Jobs are downloaded and processed sequentially until the Pilot runs out of time 
 * It is responsible for running payloads created by the users or production system, and monitors all steps and keeping the server updated
   * Any necessary input, and produced output will be transferred from/to the current storage element
   * Input may be accessed directly from storage
-  * The payload may consist of a suite of pre-, co- and post-processes (e.g. in HPO jobs)
+  * The payload may consist of a suite of pre-, co- and post-processes as well as the main payload itself (e.g. in HPO jobs)
   * The Pilot can execute special utility processes (e.g. xcache service and memory monitoring tools)
   * All sub-processes can be executed in their own containers, either predetermined or set by the users
 * In the event service mode, the Pilot launches and feeds a payload with event ranges (a set of events to be processed) downloaded from the server
