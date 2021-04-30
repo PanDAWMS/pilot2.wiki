@@ -28,7 +28,7 @@ Jobs are downloaded and processed sequentially until the Pilot runs out of time 
 * Troublesome payloads can be debugged live (PanDA monitor) via the tail of latest modified file uploaded on each server update (every five minutes in debug mode)
 * The Pilot is user (“experiment”) independent and the user codes are stored in plug-ins
 * The current version is Python 2 and 3 compliant (Python 2 support is expected to be dropped in late 2021)
-  * A GitHub pull request triggers unit tests and flake8 verifications for Python 2.7, 3.6, 3.7 and 3.8
+  * A GitHub pull request triggers unit tests and flake8 verifications for Python 2.7, 3.6, 3.7 and 3.8 (as well as automatic code documentation)
 
 # How does the Pilot fit into the PanDA hierarchy?
 
