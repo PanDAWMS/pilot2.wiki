@@ -6,7 +6,7 @@ The PanDA Pilot has been used by ATLAS and other experiments for well over a dec
 
 The task of the PanDA Pilot is to monitor and execute work units on a worker node, either on the job or event level. On the job level, the work unit is a payload that a user or production system wants to execute. The payload has certain requirements, e.g. input and output files, that are staged by the Pilot, and needs a working environment (incl. containers) that is setup by the Pilot. On the event level, the Pilot launches and feeds a payload with event ranges (a set of events to be processed) downloaded from a server.
 
-![Job cycle](http://cern.ch/atlas-panda-pilot/images/Job_cycle-v2.png)
+![Job cycle](http://cern.ch/atlas-panda-pilot/images/Job_cycle-v3.png)
 
 Jobs are downloaded and processed sequentially until the Pilot runs out of time (defined by PQ.timefloor). All sub-steps are optional and can be executed in containers. The Pilot is monitoring all steps, and report to the server regularly.
 
