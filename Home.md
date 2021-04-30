@@ -8,6 +8,8 @@ The task of the PanDA Pilot is to monitor and execute work units on a worker nod
 
 ![Job cycle](http://cern.ch/atlas-panda-pilot/images/Job_cycle.png)
 
+Jobs are downloaded and processed sequentially until the Pilot runs out of time (defined by PQ.timefloor). All sub-steps are optional and can be executed in containers. The Pilot is monitoring all steps, and report to the server regularly.
+
 # PanDA Pilot highlights
 
 * The Pilot is launched by a pilot wrapper script sent to the WN by Harvester/batch system
