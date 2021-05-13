@@ -378,3 +378,11 @@ When detecting a fatal problem, the Pilot assigns an error code and informs the 
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
 | 1362       | XRDCPERROR                     | Xrdcp was unable to open file|                                                               |
 +------------+--------------------------------+------------------------------+---------------------------------------------------------------+
+| 1363       | KILLPAYLOAD                    | Raythena has decided to kill | If the pilot monitoring discovers a kill instruction file in  |
+|            |                                | payload                      | the pilot's work directory ($PILOT_HOME), it will terminate   |
+|            |                                |                              | the payload and set this error. The kill instruction file name|
+|            |                                |                              | and checking time are defined in the pilot configuration file |
++------------+--------------------------------+------------------------------+---------------------------------------------------------------+
+| 1364       | MISSINGCREDENTIALS             | Unable to locate credentials | Error set if "Unable to locate credentials" is found in the S3|
+|            |                                | for S3 transfere             | transfer command output                                       |
++------------+--------------------------------+------------------------------+---------------------------------------------------------------+
