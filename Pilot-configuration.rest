@@ -41,6 +41,27 @@ Section: Pilot
 | heartbeat_message                     | heartbeat.json   | Heartbeat message file (only used when Pilot is not sending heartbeats to      |
 |                                       |                  | server).                                                                       |
 +---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| jobid_file                            | pandaIDs.out     | Job IDs can be stored to a file that is picked up by the wrapper.              |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| free_space_limit                      | 2 GB             | The minimum required disk space for the pilot to run a job.                    |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| free_space_limit_running              | 1 GB             | The minimum required disk space during running.                                |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| maximum_output_file_size              | 500 GB           | The maximum output file size. The default is currently 'infinity'.             |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| maximum_input_file_sizes              | 14336 MB         | The maximum allowed sum of all input files (files accessed by direct access are|
+|                                       |                  | not counted by the Pilot). Note: this is a fall-back value - the primary value |
+|                                       |                  | is set in AGIS.                                                                |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| local_size_limit_stdout               | 2097152 kB       | Size limit of payload stdout size during running (default: 2 * 1024^2)         |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| looping_verification_time             | 900 min          | Looping job time limits; if job does not write anything in N minutes, it is    |
+|                                       |                  | considered to be a looping. This field determines the frequency of the check.  |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| looping_limit_default                 | 7200 min         | Time limit for looping jobs. Any output must have been updated within this time|
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
+| looping_limit_min_default             | 7200 min         | The minimum allowed looping limit, 2*3600 (reserved for future use).           |
++---------------------------------------+------------------+--------------------------------------------------------------------------------+
 
 (more to come)
 
