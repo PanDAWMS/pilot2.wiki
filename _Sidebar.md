@@ -13,6 +13,7 @@ Overview
 | [Containers](Containers) |
 | [Special Algorithms](Special-Algorithms-and-Functionalities) |
 | [Pilot Options](Pilot-options) |
+| [Pilot Configuration](Pilot-configuration) |
 
 Developer pages
 | :--- |
