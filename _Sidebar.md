@@ -15,6 +15,7 @@ Overview
 | [Pilot Options](Pilot-options) |
 | [Pilot Configuration](Pilot-configuration) |
 | [Timing Measurements](Timing-measurements) |
+| [Copy Tools](Copy-tools) |
 
 Developer pages
 | :--- |
