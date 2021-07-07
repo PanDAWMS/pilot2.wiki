@@ -14,6 +14,7 @@ Overview
 | [Special Algorithms](Special-Algorithms-and-Functionalities) |
 | [Pilot Options](Pilot-options) |
 | [Pilot Configuration](Pilot-configuration) |
+| [Timing Measurements](Timing-measurements) |
 
 Developer pages
 | :--- |
