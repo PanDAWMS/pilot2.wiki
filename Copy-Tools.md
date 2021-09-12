@@ -1,9 +1,9 @@
 
 The Pilot is capable to use externally defined copy tools or available backend API for file transfers.
 
-The logic implementing file transfer operation for `stage-in` and `stage-out` modes using corresponding library or external tool is isolated into dedicated Pilot [copytool](../../tree/master/pilot/copytool) module.
+The logic implementing file transfer operation for `stage-in` and `stage-out` modes using corresponding library or external tool is isolated into dedicated Pilot [copytool](../tree/master/pilot/copytool) module.
 
-Each copytool module relies on following settings to configure and customize top Staging workflow (implemented in [Data API](../Pilot-APIs#data-api)) for file transfer operations:
+Each copytool module relies on following settings to configure and customize top Staging workflow (implemented in [Data API](../wiki/Pilot-APIs#data-api)) for file transfer operations:
 
 | parameter| type |default value| description
 | ---------|:--:|:--:|:--|
@@ -28,11 +28,11 @@ The current range of supported copy tools is described below.
 
 | Copy tool |Require replicas<br> (stage-in)| Require input protocols<br> (stage-in)| Require protocols <br> (stage-out)| Check space<br>(stage-in) | Allowed schemas | description
 | ----------|:--:|:--:|:--:|:--:| ----- |:--|
-| [`gfal`](../../tree/master/pilot/copytool/gfal.py) or `gfal-copy`|:heavy_check_mark:|:x:|:heavy_check_mark:|:heavy_check_mark:|`['srm', 'gsiftp', 'https', 'davs', 'root']` | GFAL2 tool (`gfal-copy` command)
-| [`gs`](../../tree/master/pilot/copytool/gs.py)|:x:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| `['gs', 'srm', 'gsiftp', 'https', 'davs', 'root']` | Google Cloud Storage (`google.cloud` API)
-| [`lsm`](../../tree/master/pilot/copytool/lsm.py)|:x:|:x:|:heavy_check_mark:|:heavy_check_mark:| `['srm', 'gsiftp', 'root']` | Local site mover (`lsm-get`, `lsm-put` commands)
-| [`mv`](../../tree/master/pilot/copytool/mv.py)|:x:|:x:|:heavy_check_mark:|:x:| _any_ | Move file using filesystem commands (`ln -s` for stage-in, `mv` for stage-out)
-| [`objectstore`](../../tree/master/pilot/copytool/objectstore.py)|:x:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| `['srm', 'gsiftp', 'https', 'davs', 'root', 's3', 's3+rucio']` | Transfer files to OS storage using `Rucio` CLI (`rucio download` for stage-in, `rucio upload` for stage-out)
-| [`rucio`](../../tree/master/pilot/copytool/rucio.py)|:heavy_check_mark:|:x:|:x:|:heavy_check_mark:| _any_ | Transfer files to RSE using `Rucio` python API (`rucio.client.downloadclient`, `rucio.client.uploadclient`)
-| [`s3`](../../tree/master/pilot/copytool/s3.py)|:x:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| `['srm', 'gsiftp', 'https', 'davs', 'root', 's3', 's3+rucio']` | Transfer files to Amazon Cloud Object Storage (S3 bucket) using `boto3` python AWS API
-| [`xrdcp`](../../tree/master/pilot/copytool/xrdcp.py)|:heavy_check_mark:|:x:|:heavy_check_mark:|:heavy_check_mark:| `['root']` | Transfer files using `xrdcp` command
+| [`gfal`](../tree/master/pilot/copytool/gfal.py) or `gfal-copy`|:heavy_check_mark:|:x:|:heavy_check_mark:|:heavy_check_mark:|`['srm', 'gsiftp', 'https', 'davs', 'root']` | GFAL2 tool (`gfal-copy` command)
+| [`gs`](../tree/master/pilot/copytool/gs.py)|:x:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| `['gs', 'srm', 'gsiftp', 'https', 'davs', 'root']` | Google Cloud Storage (`google.cloud` API)
+| [`lsm`](../tree/master/pilot/copytool/lsm.py)|:x:|:x:|:heavy_check_mark:|:heavy_check_mark:| `['srm', 'gsiftp', 'root']` | Local site mover (`lsm-get`, `lsm-put` commands)
+| [`mv`](../tree/master/pilot/copytool/mv.py)|:x:|:x:|:heavy_check_mark:|:x:| _any_ | Move file using filesystem commands (`ln -s` for stage-in, `mv` for stage-out)
+| [`objectstore`](../tree/master/pilot/copytool/objectstore.py)|:x:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| `['srm', 'gsiftp', 'https', 'davs', 'root', 's3', 's3+rucio']` | Transfer files to OS storage using `Rucio` CLI (`rucio download` for stage-in, `rucio upload` for stage-out)
+| [`rucio`](../tree/master/pilot/copytool/rucio.py)|:heavy_check_mark:|:x:|:x:|:heavy_check_mark:| _any_ | Transfer files to RSE using `Rucio` python API (`rucio.client.downloadclient`, `rucio.client.uploadclient`)
+| [`s3`](../tree/master/pilot/copytool/s3.py)|:x:|:heavy_check_mark:|:heavy_check_mark:|:heavy_check_mark:| `['srm', 'gsiftp', 'https', 'davs', 'root', 's3', 's3+rucio']` | Transfer files to Amazon Cloud Object Storage (S3 bucket) using `boto3` python AWS API
+| [`xrdcp`](../tree/master/pilot/copytool/xrdcp.py)|:heavy_check_mark:|:x:|:heavy_check_mark:|:heavy_check_mark:| `['root']` | Transfer files using `xrdcp` command
