@@ -4,6 +4,7 @@
   * [Pilot Workflows](Pilot-workflows)
     * [Standard Workflow](Standard-workflow)
     * [HPC Workflow](HPC-workflow)
+  * [Event service](Event-service)
   * [Metadata](Metadata)
   * [Direct Access](Direct-access)
   * [Signal Handling](Signal-handling)
